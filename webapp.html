@@ -10,8 +10,11 @@
   <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
 
   <script>
+    const emailJsPublicKey = "YOUR_EMAILJS_PUBLIC_KEY";
   (function(){
-    emailjs.init("v7HcuD5eCKhhNb-14");
+      if (emailJsPublicKey !== "YOUR_EMAILJS_PUBLIC_KEY") {
+        emailjs.init(emailJsPublicKey);
+      }
   })();
   </script>
 
@@ -208,6 +211,10 @@ function downloadData() {
 
 // Email function
 function sendEmailAlert(bpm, spo2, condition) {
+  if (emailJsPublicKey === "YOUR_EMAILJS_PUBLIC_KEY") {
+    return;
+  }
+
   emailjs.send("service_aw44zix", "template_ndsb04g", {
     bpm: bpm,
     spo2: spo2,

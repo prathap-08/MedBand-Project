@@ -5,12 +5,12 @@
 #include <ThingSpeak.h>
 
 // WiFi
-const char* ssid = "Samuel";
-const char* password = "sunnyyyy";
+const char* ssid = "YOUR_WIFI_SSID";
+const char* password = "YOUR_WIFI_PASSWORD";
 
 // ThingSpeak
 unsigned long channelID = 3321148;
-const char* writeAPIKey = "AVFBVSGBSR146267";
+const char* writeAPIKey = "YOUR_THINGSPEAK_WRITE_API_KEY";
 
 WiFiClient client;
 
@@ -48,6 +48,10 @@ void setup() {
   dht.begin();
 
   // WiFi
+  if (strcmp(ssid, "YOUR_WIFI_SSID") == 0 || strcmp(password, "YOUR_WIFI_PASSWORD") == 0) {
+    Serial.println("WiFi credentials are not configured");
+  }
+
   WiFi.begin(ssid, password);
   Serial.print("Connecting");
 
